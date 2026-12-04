@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataset-devkit"
+version = "0.1.2"
+description = "INDUS AD DEVKIT: reproducible driving dataset generation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md", "NOTICE"]
+requires-python = ">=3.12,<3.13"
+authors = [{name = "INDUS AD DEVKIT maintainers"}]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = [
+  "av>=13,<17",
+  "huggingface-hub>=1.25,<2",
+  "jsonschema>=4.23,<5",
+  "mcap>=1.2,<2",
+  "numpy>=1.26,<2",
+  "nuscenes-devkit>=1.1.11,<2",
+  "pillow>=11,<13",
+  "protobuf>=5,<7",
+  "pydantic>=2.10,<3",
+  "pyarrow>=25,<26",
+  "pyproj>=3.7,<4",
+  "scikit-learn>=1.6,<2",
+  "scipy>=1.15,<2",
+]
+
+[project.urls]
+Repository = "https://github.com/gagandeepreehal/indus-ad-devkit"
+Documentation = "https://github.com/gagandeepreehal/indus-ad-devkit/blob/main/README.md"
+Issues = "https://github.com/gagandeepreehal/indus-ad-devkit/issues"
+Dataset = "https://huggingface.co/datasets/gagandeepreehal/indus-ad"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2,<2",
+  "hatchling>=1.27",
+  "mypy>=1.20,<2",
+  "pytest>=8,<10",
+  "ruff>=0.9,<1",
+  "types-protobuf>=6,<7",
+  "types-jsonschema>=4.23,<5",
+]
+
+[project.scripts]
+indus-ad = "dataset_devkit.cli:main"
+dataset-devkit = "dataset_devkit.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataset_devkit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/docs",
+  "/examples",
+  "/schema",
+  "/tools",
+  "/.github",
+  "/README.md",
+  "/LICENSE.md",
+  "/NOTICE",
+  "/CITATION.cff",
+  "/pyproject.toml",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "SIM", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+enable_incomplete_feature = ["TypeForm"]
+strict = true
+mypy_path = ["src", "tests"]
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+warn_required_dynamic_aliases = true
+
+[[tool.mypy.overrides]]
+module = ["mcap", "mcap.*", "pyarrow", "pyarrow.*"]
+follow_imports = "skip"
+ignore_missing_imports = true
