@@ -53,4 +53,4 @@ __all__ = [
     "validate_dataset",
     "write_split_extension",
 ]
-__version__ = "0.1.0"
+__version__ = "1.0.0"

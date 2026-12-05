@@ -2,7 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Devkit checks](https://github.com/gagandeepreehal/indus-ad-devkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gagandeepreehal/indus-ad-devkit/actions/workflows/ci.yml)
-[![Release: v0.1.2 alpha prerelease](https://img.shields.io/badge/release-v0.1.2%20alpha%20prerelease-orange)](https://github.com/gagandeepreehal/indus-ad-devkit/releases/tag/v0.1.2)
+[![Release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-green)](https://github.com/gagandeepreehal/indus-ad-devkit/releases/tag/v1.0.0)
 ![Platform: Linux and macOS](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-lightgrey)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE.md)
 
@@ -13,7 +13,7 @@ Build nuScenes-compatible camera and GNSS subsets from Multicam or Sample, or se
 Use Python 3.12 on Linux or macOS. Request [INDUS-AD access on Hugging Face](https://huggingface.co/datasets/gagandeepreehal/indus-ad) before running the example.
 
 ```bash
-git clone https://github.com/gagandeepreehal/indus-ad-devkit.git
+git clone --branch v1.0.0 https://github.com/gagandeepreehal/indus-ad-devkit.git
 cd indus-ad-devkit
 python3.12 -m venv .venv
 source .venv/bin/activate

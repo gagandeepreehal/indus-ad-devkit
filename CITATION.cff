@@ -4,7 +4,8 @@ type: software
 title: "INDUS-AD Devkit"
 authors:
   - name: "Gagandeep Reehal"
-version: 0.1.2
+version: 1.0.0
+date-released: 2026-12-05
 license: MIT
 repository-code: "https://github.com/gagandeepreehal/indus-ad-devkit"
 url: "https://github.com/gagandeepreehal/indus-ad-devkit"
